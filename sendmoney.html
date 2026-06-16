@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Enviar Dinero</title>
+
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="message"></div>
+    <div class="container">
+      <div class="card shadow mt-5">
+        <div class="card-body">
+          <h2 class="text-center mb-4">Enviar Dinero</h2>
+
+          <form>
+            <div class="form-group">
+              <label for="search"> Buscar destinatario: </label>
+
+              <input
+                type="text"
+                class="form-control"
+                id="searchDest"
+                placeholder="Ingrese el nombre del destinatario"
+              />
+            </div>
+
+            <button
+              type="button"
+              class="btn btn-info btn-block mb-4"
+              id="openModalDest"
+            >
+              Agregar Nuevo Destinatario
+            </button>
+
+            <h4 class="mb-3">Contactos</h4>
+
+            <ul class="list-group mb-4" id="destinataryList"></ul>
+
+            <!-- MODAL PARA ENVIAR DINERO-->
+            <div id="modalSendMoney">
+              <div class="form-group">
+                <label for="amount">Ingrese la cantidad</label>
+
+                <input
+                  type="number"
+                  id="amount"
+                  class="form-control"
+                  placeholder="Ingrese la cantidad a transferir"
+                />
+              </div>
+            </div>
+            <button
+              type="button"
+              class="btn btn-success btn-block mb-2"
+              id="sendMoney"
+            >
+              Transferir
+            </button>
+
+            <a href="menu.html" class="btn btn-secondary btn-block">
+              Volver al Menú Principal
+            </a>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Fondo oscuro -->
+    <div id="overlay"></div>
+
+    <!-- MODAL PARA AÑADIR NUEVO DESTINATARIO-->
+    <div id="modalDestinatary">
+      <h3>Agregar Nuevo Destinatario</h3>
+
+      <form id="add-Destinatary" novalidate>
+        <div class="form-group">
+          <div class="form-group">
+              <label for="newName">Nombre y Apellido:</label>
+              <input
+                type="text"
+                class="form-control"
+                id="newName"
+                placeholder="Ingrese el nombre completo"
+                pattern="^[A-Za-zÁÉÍÓÚáéíóúÑñ ]+$"
+                minlength="5"
+                maxlength="50"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="newCBU">CBU:</label>
+              <input
+                type="text"
+                class="form-control"
+                id="newCBU"
+                placeholder="Ingrese el CBU"
+                pattern="^[0-9]{6}$"
+                maxlength="6"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="newAlias">Alias:</label>
+              <input
+                type="text"
+                class="form-control"
+                id="newAlias"
+                placeholder="Ingrese el alias"
+                pattern="^[A-Za-z0-9._]+$"
+                minlength="5"
+                maxlength="20"
+                required
+              />
+            </div>
+
+<div class="form-group">
+  <label for="newBank">Nombre del Banco:</label>
+  <input
+    type="text"
+    class="form-control"
+    id="newBank"
+    placeholder="Ingrese el nombre del banco"
+    pattern="^[A-Za-zÁÉÍÓÚáéíóúÑñ ]+$"
+    minlength="6"
+    maxlength="30"
+    required
+  />
+</div>
+
+        <button type="submit" class="btn btn-success mr-2" id="addDestinatary">
+          Guardar
+        </button>
+
+        <button type="button" class="btn btn-danger" id="closeModalDest">
+          Cancelar
+        </button>
+      </form>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
